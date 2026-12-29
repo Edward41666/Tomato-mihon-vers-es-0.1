@@ -1016,4 +1016,27 @@
     <string name="credits_doc_third_party">Licenças de terceiros e textos completos</string>
     <string name="credits_doc_notice">Arquivo NOTICE (atribuição Apache-2.0)</string>
     <string name="credits_doc_license">Licença Apache 2.0 (licença do Umi)</string>
+    <string name="onboarding_credits_heading">Projetos de base</string>
+    <string name="onboarding_credits_intro">O Umi é baseado nestes projetos de código aberto:</string>
+    <string name="onboarding_credits_animetail">Animetail</string>
+    <string name="onboarding_credits_animetail_sub">Fork direto: estrutura do app, extensões, leitor de mangá, páginas e player de anime.</string>
+    <string name="onboarding_credits_mihon">Mihon</string>
+    <string name="onboarding_credits_mihon_sub">Leitor de mangá, biblioteca, rastreamento e extensões (herdados via Animetail).</string>
+    <string name="onboarding_credits_aniyomi">Aniyomi</string>
+    <string name="onboarding_credits_aniyomi_sub">Fontes de anime, player de anime e modelo de biblioteca (herdados via Animetail).</string>
+    <string name="onboarding_credits_tachiyomi">Tachiyomi</string>
+    <string name="onboarding_credits_tachiyomi_sub">Projeto original de onde Mihon e Aniyomi descendem; repositório original indisponível.</string>
+    <string name="onboarding_credits_open">Abrir repositório</string>
+    <string name="credits_and_licenses">Créditos e Licenças</string>
+    <string name="credits_intro">O Umi é um projeto independente e não oficial. Não tem afiliação, patrocínio nem endosso do Animetail, Aniyomi, Mihon ou Tachiyomi.</string>
+    <string name="credits_section_upstream">Projetos de origem</string>
+    <string name="credits_section_player">Player e mídia</string>
+    <string name="credits_section_code">Código adaptado e créditos</string>
+    <string name="credits_section_native">Componentes nativos e proprietários</string>
+    <string name="credits_section_docs">Documentos do projeto</string>
+    <string name="credits_libraries_use">Lista completa de bibliotecas de terceiros e licenças</string>
+    <string name="credits_doc_credits">Créditos e atribuição</string>
+    <string name="credits_doc_third_party">Licenças de terceiros e textos completos</string>
+    <string name="credits_doc_notice">Arquivo NOTICE (atribuição Apache-2.0)</string>
+    <string name="credits_doc_license">Licença Apache 2.0 (licença do Umi)</string>
 </resources>
