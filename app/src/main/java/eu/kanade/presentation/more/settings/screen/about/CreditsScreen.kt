@@ -120,8 +120,7 @@ fun CreditsScreen() {
         ),
     )
 
-    val native = listOf(
-    )
+    val native = emptyList<CreditEntry>()
 
     val documents = listOf(
         CreditEntry(
