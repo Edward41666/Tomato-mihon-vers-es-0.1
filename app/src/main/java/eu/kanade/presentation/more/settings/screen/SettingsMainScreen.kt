@@ -27,14 +27,18 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import androidx.navigation3.runtime.NavKey
 import dev.icerock.moko.resources.StringResource
+import eu.kanade.domain.base.BasePreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
 import eu.kanade.presentation.more.settings.screen.about.getVersionName
 import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsMainScreen
 import eu.kanade.presentation.more.settings.screen.player.openPlayerSettings
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
+import mihon.app.di.appGraph
 import mihon.core.navigation.AboutRoute
+import mihon.core.navigation.CreditsRoute
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.Navigator
 import mihon.core.navigation.SettingsSearchRoute
@@ -82,6 +86,7 @@ data object SettingsMainScreen : NavKey {
         val twoPane = isTabletUi()
         val containerColor = if (twoPane) getPalerSurface() else MaterialTheme.colorScheme.surface
         val topBarState = rememberTopAppBarState()
+        val advancedMode = appGraph.basePreferences.advancedMode
 
         Scaffold(
             topBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(topBarState),
@@ -131,7 +136,7 @@ data object SettingsMainScreen : NavKey {
                     contentPadding = contentPadding,
                 ) {
                     itemsIndexed(
-                        items = items,
+                        items = items.filter { it.advanced || advancedMode.get() },
                         key = { _, item -> item.hashCode() },
                     ) { index, item ->
                         val selected = indexSelected == index
@@ -160,7 +165,13 @@ data object SettingsMainScreen : NavKey {
                                 title = stringResource(item.titleRes),
                                 subtitle = item.formatSubtitle(),
                                 icon = item.icon,
-                                onPreferenceClick = { navigator.navigate(item.screen, twoPane) },
+                                onPreferenceClick = {
+                                    if (item.isToggle) {
+                                        advancedMode.set(!advancedMode.get())
+                                    } else {
+                                        navigator.navigate(item.screen, twoPane)
+                                    }
+                                },
                             )
                         }
                     }
@@ -184,6 +195,8 @@ data object SettingsMainScreen : NavKey {
         val formatSubtitle: @Composable () -> String? = { subtitleRes?.let { stringResource(it) } },
         val icon: ImageVector,
         val screen: NavKey,
+        val advanced: Boolean = false,
+        val isToggle: Boolean = false,
     )
 
     private val items = listOf(
@@ -216,12 +229,14 @@ data object SettingsMainScreen : NavKey {
             subtitleRes = MR.strings.pref_downloads_summary,
             icon = MaterialSymbols.Rounded.Download,
             screen = SettingsDownloadScreen,
+            advanced = true,
         ),
         Item(
             titleRes = MR.strings.pref_category_tracking,
             subtitleRes = MR.strings.pref_tracking_summary,
             icon = MaterialSymbols.Rounded.Sync,
             screen = SettingsTrackingScreen,
+            advanced = true,
         ),
         // AM (CONNECTIONS) -->
         Item(
@@ -229,6 +244,7 @@ data object SettingsMainScreen : NavKey {
             subtitleRes = TLMR.strings.pref_connections_summary,
             icon = Icons.Outlined.Link,
             screen = SettingsConnectionsScreen,
+            advanced = true,
         ),
         // <-- AM (CONNECTIONS)
         Item(
@@ -236,24 +252,28 @@ data object SettingsMainScreen : NavKey {
             subtitleRes = MR.strings.pref_browse_summary,
             icon = MaterialSymbols.Rounded.Explore,
             screen = SettingsBrowseScreen,
+            advanced = true,
         ),
         Item(
             titleRes = MR.strings.label_data_storage,
             subtitleRes = MR.strings.pref_backup_summary,
             icon = MaterialSymbols.Rounded.Storage,
             screen = SettingsDataScreen,
+            advanced = true,
         ),
         Item(
             titleRes = MR.strings.pref_category_security,
             subtitleRes = MR.strings.pref_security_summary,
             icon = MaterialSymbols.Rounded.Security,
             screen = SettingsSecurityScreen,
+            advanced = true,
         ),
         Item(
             titleRes = MR.strings.pref_category_advanced,
             subtitleRes = MR.strings.pref_advanced_summary,
             icon = MaterialSymbols.Rounded.Code,
             screen = SettingsAdvancedScreen,
+            advanced = true,
         ),
         Item(
             titleRes = MR.strings.pref_category_about,
@@ -266,6 +286,14 @@ data object SettingsMainScreen : NavKey {
             },
             icon = MaterialSymbols.Rounded.Info,
             screen = AboutRoute,
+        ),
+        Item(
+            titleRes = MR.strings.pref_advanced_mode,
+            subtitleRes = MR.strings.pref_advanced_mode_summary,
+            icon = MaterialSymbols.Rounded.ToggleOn,
+            screen = AboutRoute,
+            advanced = false,
+            isToggle = true,
         ),
     )
 }
