@@ -1,0 +1,51 @@
+Umi
+Copyright 2026 Edward41666 (https://github.com/Edward41666/Tomato-mihon-vers-es-0.1)
+
+Umi is an independent, unofficial fork of Animetail. It is not affiliated with, endorsed by or
+sponsored by Animetail, Aniyomi, Mihon, Tachiyomi, their contributors or any content provider.
+
+This product includes software developed by the projects below. The original copyright notices
+and license texts are preserved.
+
+  Animetail
+  Copyright (c) 2024 The Animetail Open Source Project
+  https://github.com/Animetailapp/Animetail
+  License: Apache License 2.0
+
+  Mihon
+  Copyright (c) 2024 Mihon Open Source Project
+  https://github.com/mihonapp/mihon
+  License: Apache License 2.0
+
+  Tachiyomi
+  Copyright (c) 2015 Javier Tomas
+  https://github.com/tachiyomiorg/tachiyomi
+  License: Apache License 2.0
+
+  Aniyomi
+  Copyright (c) 2024 Aniyomi Open Source Project
+  https://github.com/aniyomiorg/aniyomi
+  License: Apache License 2.0
+
+  mpvKt
+  Copyright 2024 Abdallah Mehiz
+  https://github.com/abdallahmehiz/mpvKt
+  License: Apache License 2.0
+
+  Android Open Source Project
+  Copyright 2021 The Android Open Source Project
+  License: Apache License 2.0
+
+  ShellInterface.kt
+  Copyright 2024 Mihon Open Source Project
+  Copyright 2015-2024 Javier Tomas
+  Copyright (c) 2024 Zachary Wander
+
+Umi also includes third-party components under other licenses, including GPL-3.0 (TorrServer),
+LGPL-3.0 (FFmpeg Kit Next), LGPL-2.1-or-later / GPL-2.0-or-later (mpv / libmpv), MIT
+(mpv-android, AniSkip API, QuickJS, Lua and others), BSD-2-Clause, BSD-3-Clause, the UnRAR License
+(junrar), the proprietary Android SDK / Google Play services, and the proprietary Discord Social
+SDK (Copyright Discord Inc.).
+
+The complete attribution is in CREDITS.md and the dependency list and full license texts are in
+THIRD_PARTY_LICENSES.md. Umi itself is distributed under the Apache License 2.0; see LICENSE.

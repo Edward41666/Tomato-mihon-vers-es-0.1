@@ -39,6 +39,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import logcat.LogPriority
 import mihon.app.di.appGraph
+import mihon.core.navigation.CreditsRoute
 import mihon.core.navigation.LocalBackButtonVisibility
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.NewUpdateRoute
@@ -163,6 +164,13 @@ fun AboutScreen() {
                             "https://aniyomi.org/docs/contribute#translation",
                         )
                     },
+                )
+            }
+
+            item {
+                TextPreferenceWidget(
+                    title = stringResource(MR.strings.credits_and_licenses),
+                    onPreferenceClick = { navigator.push(CreditsRoute) },
                 )
             }
 

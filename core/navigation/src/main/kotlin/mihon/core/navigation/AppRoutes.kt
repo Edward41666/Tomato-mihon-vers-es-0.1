@@ -257,6 +257,9 @@ data class ExtensionStoresRoute(val isManga: Boolean) : NavKey
 data object OpenSourceLicensesRoute : NavKey
 
 @Serializable
+data object CreditsRoute : NavKey
+
+@Serializable
 data class RestoreBackupRoute(val uri: String) : NavKey
 
 @Serializable

@@ -985,4 +985,35 @@
     <string name="follow_language">Seguir o idioma</string>
     <string name="time_24_hours">24-horas</string>
     <string name="time_12_hours">12-horas</string>
+    <!-- Umi créditos e licenças -->
+    <string name="credits_and_licenses">Créditos e Licenças</string>
+    <string name="credits_intro">O Umi é um projeto independente e não oficial. Não tem afiliação, patrocínio nem endosso do Animetail, Aniyomi, Mihon ou Tachiyomi. Os projetos abaixo são creditados pelo código, serviços e componentes que tornam o Umi possível.</string>
+    <string name="credits_section_upstream">Projetos de origem</string>
+    <string name="credits_section_player">Player e mídia</string>
+    <string name="credits_section_code">Código adaptado e créditos</string>
+    <string name="credits_section_native">Componentes nativos e proprietários</string>
+    <string name="credits_section_docs">Documentos do projeto</string>
+    <string name="credits_animetail_use">Base direta do fork: estrutura do app, sistema de extensões, leitor de mangá, páginas de anime e camada do player.</string>
+    <string name="credits_mihon_use">Leitor de mangá, biblioteca, rastreamento e infraestrutura de extensões (herdados via Animetail).</string>
+    <string name="credits_tachiyomi_use">Projeto original do qual Mihon e Aniyomi descendem; linhagem no pacote eu.kanade.tachiyomi. O repositório original não está mais disponível (HTTP 404).</string>
+    <string name="credits_aniyomi_use">Fontes de anime, player de anime e modelo de biblioteca de anime (herdados via Animetail).</string>
+    <string name="credits_mpvkt_use">Componentes de UI e lógica do player adaptados em 41 arquivos (Copyright 2024 Abdallah Mehiz).</string>
+    <string name="credits_mpv_use">Motor de reprodução (libmpv) usado através do wrapper mpv-android.</string>
+    <string name="credits_mpv_android_use">Wrapper Android e bindings JNI do libmpv; fork io.github.angelkrak:mpv-android-lib 0.2.1.</string>
+    <string name="credits_ffmpeg_use">Binários de processamento de mídia (FFmpeg 9.1) empacotados com o player.</string>
+    <string name="credits_aniskip_use">Serviço de tempos para pular abertura e ending (api.aniskip.com).</string>
+    <string name="credits_saikou_use">Cliente da API do AniSkip e modelos de RPC do Discord: referência e código adaptado. Repositório desativado por DMCA (HTTP 451).</string>
+    <string name="credits_animiru_use">Código de integração com o Discord usado com permissão do autor; sem licença declarada.</string>
+    <string name="credits_kizzyrpc_use">Biblioteca original dos modelos de Rich Presence do Discord.</string>
+    <string name="credits_komf_use">DTOs de metadados do Bangumi adaptados do komf.</string>
+    <string name="credits_tokyonight_use">Esquema de cores Tokyo Night.</string>
+    <string name="credits_highlight_use">Destaque de sintaxe no editor de código.</string>
+    <string name="credits_codeeditor_use">Componente do editor de código e algumas regras de destaque de sintaxe.</string>
+    <string name="credits_discord_sdk_use">Integração de Rich Presence do Discord. SDK proprietário, não é código aberto; distribuído conforme os termos do Discord.</string>
+    <string name="credits_torrserver_use">Servidor local de streaming por torrent usado pelo player de torrent.</string>
+    <string name="credits_libraries_use">Lista completa gerada das bibliotecas de terceiros e suas licenças.</string>
+    <string name="credits_doc_credits">Créditos e atribuição</string>
+    <string name="credits_doc_third_party">Licenças de terceiros e textos completos</string>
+    <string name="credits_doc_notice">Arquivo NOTICE (atribuição Apache-2.0)</string>
+    <string name="credits_doc_license">Licença Apache 2.0 (licença do Umi)</string>
 </resources>
