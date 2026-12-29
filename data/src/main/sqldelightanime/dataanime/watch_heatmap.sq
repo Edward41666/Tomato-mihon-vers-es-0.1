@@ -1,0 +1,65 @@
+-- Local watch heatmap: how many times each of the 100 bands of an episode was actually
+-- watched. Only ordinary playback advances these counters; seeks never do.
+CREATE TABLE episode_watch_band(
+    episode_id INTEGER NOT NULL,
+    band INTEGER NOT NULL,
+    watch_count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY(episode_id, band),
+    FOREIGN KEY(episode_id) REFERENCES episodes (_id)
+    ON DELETE CASCADE
+);
+
+-- Every seek the user makes inside an episode, for the jump log.
+CREATE TABLE episode_watch_jump(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    episode_id INTEGER NOT NULL,
+    from_ms INTEGER NOT NULL,
+    to_ms INTEGER NOT NULL,
+    -- "button", "gesture" or "double_tap"
+    source TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY(episode_id) REFERENCES episodes (_id)
+    ON DELETE CASCADE
+);
+
+-- Stretches watched faster than normal speed (hold-for-speed, speed selector).
+CREATE TABLE episode_speed_period(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    episode_id INTEGER NOT NULL,
+    start_ms INTEGER NOT NULL,
+    end_ms INTEGER NOT NULL,
+    speed REAL NOT NULL,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY(episode_id) REFERENCES episodes (_id)
+    ON DELETE CASCADE
+);
+
+getBandCounts:
+SELECT band, watch_count AS times
+FROM episode_watch_band
+WHERE episode_id = :episodeId;
+
+incrementBand:
+INSERT INTO episode_watch_band(episode_id, band, watch_count)
+VALUES (:episodeId, :band, 1)
+ON CONFLICT(episode_id, band) DO UPDATE SET watch_count = watch_count + 1;
+
+insertJump:
+INSERT INTO episode_watch_jump(episode_id, from_ms, to_ms, source, created_at)
+VALUES (:episodeId, :fromMs, :toMs, :source, :createdAt);
+
+getJumps:
+SELECT * FROM episode_watch_jump WHERE episode_id = :episodeId ORDER BY id;
+
+insertSpeedPeriod:
+INSERT INTO episode_speed_period(episode_id, start_ms, end_ms, speed, created_at)
+VALUES (:episodeId, :startMs, :endMs, :speed, :createdAt);
+
+deleteBandsByEpisodeId:
+DELETE FROM episode_watch_band WHERE episode_id = :episodeId;
+
+deleteJumpsByEpisodeId:
+DELETE FROM episode_watch_jump WHERE episode_id = :episodeId;
+
+deleteSpeedPeriodsByEpisodeId:
+DELETE FROM episode_speed_period WHERE episode_id = :episodeId;
