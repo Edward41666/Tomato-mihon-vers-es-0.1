@@ -19280,3 +19280,5 @@ index e01bdb2..906c6da 100644
  <resources>
      <string name="name">Nome</string>
      <string name="categories">Categorias</string>
+
+# linha extra para disparar workflow
