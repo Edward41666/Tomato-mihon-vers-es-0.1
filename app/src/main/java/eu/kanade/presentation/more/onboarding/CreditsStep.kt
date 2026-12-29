@@ -19,6 +19,12 @@ import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
+private data class CreditProject(
+    val name: String,
+    val subtitle: String,
+    val url: String,
+)
+
 internal class CreditsStep : OnboardingStep {
 
     override val isComplete: Boolean = true
@@ -28,10 +34,26 @@ internal class CreditsStep : OnboardingStep {
         val handler = LocalUriHandler.current
 
         val projects = listOf(
-            MR.strings.onboarding_credits_animetail to MR.strings.onboarding_credits_animetail_sub to "https://github.com/Animetailapp/Animetail",
-            MR.strings.onboarding_credits_mihon to MR.strings.onboarding_credits_mihon_sub to "https://github.com/mihonapp/mihon",
-            MR.strings.onboarding_credits_aniyomi to MR.strings.onboarding_credits_aniyomi_sub to "https://github.com/aniyomiorg/aniyomi",
-            MR.strings.onboarding_credits_tachiyomi to MR.strings.onboarding_credits_tachiyomi_sub to "https://github.com/tachiyomiorg/tachiyomi",
+            CreditProject(
+                name = stringResource(MR.strings.onboarding_credits_animetail),
+                subtitle = stringResource(MR.strings.onboarding_credits_animetail_sub),
+                url = "https://github.com/Animetailapp/Animetail",
+            ),
+            CreditProject(
+                name = stringResource(MR.strings.onboarding_credits_mihon),
+                subtitle = stringResource(MR.strings.onboarding_credits_mihon_sub),
+                url = "https://github.com/mihonapp/mihon",
+            ),
+            CreditProject(
+                name = stringResource(MR.strings.onboarding_credits_aniyomi),
+                subtitle = stringResource(MR.strings.onboarding_credits_aniyomi_sub),
+                url = "https://github.com/aniyomiorg/aniyomi",
+            ),
+            CreditProject(
+                name = stringResource(MR.strings.onboarding_credits_tachiyomi),
+                subtitle = stringResource(MR.strings.onboarding_credits_tachiyomi_sub),
+                url = "https://github.com/tachiyomiorg/tachiyomi",
+            ),
         )
 
         Column(
@@ -43,14 +65,14 @@ internal class CreditsStep : OnboardingStep {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            projects.forEach { (name, subtitle, url) ->
+            projects.forEach { project ->
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Button(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = { handler.openUri(url) },
+                        onClick = { handler.openUri(project.url) },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         ),
@@ -60,7 +82,7 @@ internal class CreditsStep : OnboardingStep {
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = name,
+                                text = project.name,
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
@@ -71,7 +93,7 @@ internal class CreditsStep : OnboardingStep {
                         }
                     }
                     Text(
-                        text = subtitle,
+                        text = project.subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
