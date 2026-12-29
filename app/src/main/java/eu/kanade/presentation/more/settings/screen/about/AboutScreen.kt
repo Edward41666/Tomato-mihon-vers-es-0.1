@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.presentation.more.settings.screen.about
 
 import android.content.Context

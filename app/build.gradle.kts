@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 import com.android.build.api.variant.ApplicationVariant
 import com.android.build.api.variant.BuildConfigField
 import mihon.gradle.Config
@@ -32,7 +33,6 @@ android {
         versionName = "0.1.0"
 
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
-        buildConfigField("Long", "DISCORD_APP_ID", "0L")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -121,7 +121,6 @@ android {
                 "libavutil",
                 "libconscrypt_jni",
                 "libc++_shared",
-                "libdiscord_partner_sdk",
                 "libffmpegkit_abidetect",
                 "libffmpegkit",
                 "libimagedecoder",
@@ -133,7 +132,6 @@ android {
                 "libsqlite3x",
                 "libswresample",
                 "libswscale",
-                "libtorrserver",
                 "libxml2",
             )
                 .map { "**/$it.so" }
@@ -345,21 +343,14 @@ dependencies {
     // FFmpeg-kit
     implementation(aniyomilibs.ffmpeg.kit)
     implementation(aniyomilibs.arthenica.smartexceptions)
-    // TorrServer
-    implementation(aniyomilibs.torrserver)
     // seeker seek bar
     implementation(aniyomilibs.seeker)
     // true type parser
     implementation(aniyomilibs.truetypeparser)
-    // torrserver
-    implementation(libs.torrentserver)
     // Cast
     implementation(libs.bundles.cast)
     // nanohttpd server
     implementation(libs.nanohttpd)
-    // Discord Partner SDK
-    implementation(files("libs/discord_partner_sdk.aar"))
-    // The SDK opens the login in a browser tab when the Discord app isn't installed
     implementation(libs.androidx.browser)
 
     // GraphQL generation

@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package aniyomi.core.common.torrent
 
 import aniyomi.core.common.torrent.model.FileStats
@@ -7,7 +8,6 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
-import xyz.secozzi.torrserver.TorrServer
 import java.io.File
 import java.net.URLEncoder
 import kotlin.text.split
@@ -15,17 +15,8 @@ import kotlin.text.split
 @Inject
 @SingleIn(AppScope::class)
 class TorrentServerUtils(
-    preferences: TorrentPreferences,
     private val api: TorrentServerApi,
 ) {
-    private val animeTrackers = preferences.torrServerTrackers().get()
-        .split("\n")
-        .joinToString(",\n")
-
-    fun setTrackersList() {
-        TorrServer.addTrackers(animeTrackers)
-    }
-
     /**
      * Link to the file of [torrent] that [videoTitle] or [index] points to (see [TorrentFileSelector]).
      * Waits for the torrent's file list first, since a just-added magnet has none yet; without one

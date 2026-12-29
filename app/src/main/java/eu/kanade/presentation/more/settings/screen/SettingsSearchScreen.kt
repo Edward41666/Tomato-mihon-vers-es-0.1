@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.presentation.more.settings.screen
 
 import androidx.compose.animation.Crossfade
@@ -54,7 +55,6 @@ import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsDecoderS
 import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsGesturesScreen
 import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsPlayerScreen
 import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsSubtitleScreen
-import eu.kanade.presentation.more.settings.screen.player.PlayerSettingsTorrentScreen
 import mihon.core.navigation.LocalBackButtonVisibility
 import mihon.core.navigation.LocalNavigator
 import mihon.icons.materialsymbols.MaterialSymbols
@@ -321,7 +321,6 @@ private val playerSettingScreens: List<SearchableSettings> = listOf(
     PlayerSettingsDecoderScreen,
     PlayerSettingsSubtitleScreen,
     PlayerSettingsAudioScreen,
-    PlayerSettingsTorrentScreen,
     PlayerSettingsAdvancedScreen,
 )
 

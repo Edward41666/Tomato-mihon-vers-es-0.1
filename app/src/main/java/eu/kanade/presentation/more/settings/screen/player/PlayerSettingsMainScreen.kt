@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.presentation.more.settings.screen.player
 
 import androidx.compose.foundation.background
@@ -49,8 +50,6 @@ import tachiyomi.i18n.MR
 import tachiyomi.i18n.aniyomi.AYMR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
-import tachiyomi.presentation.core.icons.CustomIcons
-import tachiyomi.presentation.core.icons.Magnet
 
 @Serializable
 data class PlayerSettingsMainScreen(val mainSettings: Boolean) : NavKey {
@@ -226,12 +225,6 @@ data class PlayerSettingsMainScreen(val mainSettings: Boolean) : NavKey {
                 subtitleRes = AYMR.strings.pref_player_editor_summary,
                 icon = Icons.Outlined.EditNote,
                 screen = PlayerSettingsEditorRoute,
-            ),
-            Item(
-                titleRes = AYMR.strings.pref_player_torrents,
-                subtitleRes = AYMR.strings.pref_player_torrents_summary,
-                icon = CustomIcons.Magnet,
-                screen = PlayerSettingsTorrentScreen,
             ),
             Item(
                 titleRes = AYMR.strings.pref_player_advanced,

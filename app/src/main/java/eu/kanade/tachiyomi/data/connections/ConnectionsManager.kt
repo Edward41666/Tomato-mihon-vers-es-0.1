@@ -1,10 +1,10 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.tachiyomi.data.connections
 
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import eu.kanade.domain.connections.service.ConnectionsPreferences
-import eu.kanade.tachiyomi.data.connections.discord.Discord
 import eu.kanade.tachiyomi.network.NetworkHelper
 import kotlinx.serialization.json.Json
 
@@ -20,9 +20,8 @@ class ConnectionsManager(
         const val DISCORD = 201L
     }
 
-    val discord = Discord(DISCORD, connectionsPreferences, networkHelper, json)
 
-    private val services = listOf(discord)
+    private val services = emptyList<ConnectionsService>()
 
     fun getService(id: Long) = services.find { it.id == id }
 }

@@ -41,11 +41,10 @@ and license texts are preserved.
   Copyright 2015-2024 Javier Tomas
   Copyright (c) 2024 Zachary Wander
 
-Umi also includes third-party components under other licenses, including GPL-3.0 (TorrServer),
-LGPL-3.0 (FFmpeg Kit Next), LGPL-2.1-or-later / GPL-2.0-or-later (mpv / libmpv), MIT
+Umi also includes third-party components under other licenses, including LGPL-3.0 (FFmpeg Kit Next), LGPL-2.1-or-later / GPL-2.0-or-later (mpv / libmpv), MIT
 (mpv-android, AniSkip API, QuickJS, Lua and others), BSD-2-Clause, BSD-3-Clause, the UnRAR License
-(junrar), the proprietary Android SDK / Google Play services, and the proprietary Discord Social
-SDK (Copyright Discord Inc.).
+(junrar)
+and the proprietary Android SDK / Google Play services.
 
 The complete attribution is in CREDITS.md and the dependency list and full license texts are in
 THIRD_PARTY_LICENSES.md. Umi itself is distributed under the Apache License 2.0; see LICENSE.

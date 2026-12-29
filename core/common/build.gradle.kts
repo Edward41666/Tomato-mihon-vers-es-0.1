@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 plugins {
     alias(mihonx.plugins.android.library)
     alias(mihonx.plugins.spotless)
@@ -69,8 +70,6 @@ dependencies {
     implementation(libs.zip4j)
     implementation(libs.exifinterface)
     // SY <--
-    // TorrServer
-    implementation(aniyomilibs.torrserver)
 
     // Tests
     testImplementation(libs.bundles.test)

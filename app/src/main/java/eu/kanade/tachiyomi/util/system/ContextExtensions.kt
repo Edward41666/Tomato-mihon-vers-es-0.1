@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.tachiyomi.util.system
 
 import android.content.ClipData
@@ -20,7 +21,6 @@ import eu.kanade.domain.ui.model.ThemeMode
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.base.delegate.ThemingDelegate
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
-import eu.kanade.tachiyomi.ui.setting.connections.DiscordLoginActivity
 import eu.kanade.tachiyomi.util.lang.truncateCenter
 import logcat.LogPriority
 import mihon.app.di.appGraph
@@ -87,16 +87,6 @@ fun Context.openInBrowser(uri: Uri, forceDefaultBrowser: Boolean = false) {
     }
 }
 
-// AM (DISCORD) -->
-fun Context.openDiscordLoginActivity() {
-    try {
-        val intent = Intent(this, DiscordLoginActivity::class.java)
-        startActivity(intent)
-    } catch (e: Exception) {
-        toast(e.message)
-    }
-}
-// <-- AM (DISCORD)
 
 private fun Context.defaultBrowserPackageName(): String? {
     val browserIntent = Intent(Intent.ACTION_VIEW, "http://".toUri())
