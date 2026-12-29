@@ -19,35 +19,6 @@ import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
-private data class CreditProject(
-    val nameId: Int,
-    val subtitleId: Int,
-    val url: String,
-)
-
-private val PROJECTS = listOf(
-    CreditProject(
-        nameId = MR.strings.onboarding_credits_animetail,
-        subtitleId = MR.strings.onboarding_credits_animetail_sub,
-        url = "https://github.com/Animetailapp/Animetail",
-    ),
-    CreditProject(
-        nameId = MR.strings.onboarding_credits_mihon,
-        subtitleId = MR.strings.onboarding_credits_mihon_sub,
-        url = "https://github.com/mihonapp/mihon",
-    ),
-    CreditProject(
-        nameId = MR.strings.onboarding_credits_aniyomi,
-        subtitleId = MR.strings.onboarding_credits_aniyomi_sub,
-        url = "https://github.com/aniyomiorg/aniyomi",
-    ),
-    CreditProject(
-        nameId = MR.strings.onboarding_credits_tachiyomi,
-        subtitleId = MR.strings.onboarding_credits_tachiyomi_sub,
-        url = "https://github.com/tachiyomiorg/tachiyomi",
-    ),
-)
-
 internal class CreditsStep : OnboardingStep {
 
     override val isComplete: Boolean = true
@@ -55,6 +26,13 @@ internal class CreditsStep : OnboardingStep {
     @Composable
     override fun Content() {
         val handler = LocalUriHandler.current
+
+        val projects = listOf(
+            MR.strings.onboarding_credits_animetail to MR.strings.onboarding_credits_animetail_sub to "https://github.com/Animetailapp/Animetail",
+            MR.strings.onboarding_credits_mihon to MR.strings.onboarding_credits_mihon_sub to "https://github.com/mihonapp/mihon",
+            MR.strings.onboarding_credits_aniyomi to MR.strings.onboarding_credits_aniyomi_sub to "https://github.com/aniyomiorg/aniyomi",
+            MR.strings.onboarding_credits_tachiyomi to MR.strings.onboarding_credits_tachiyomi_sub to "https://github.com/tachiyomiorg/tachiyomi",
+        )
 
         Column(
             modifier = Modifier.padding(16.dp),
@@ -65,14 +43,14 @@ internal class CreditsStep : OnboardingStep {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            PROJECTS.forEach { project ->
+            projects.forEach { (name, subtitle, url) ->
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Button(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = { handler.openUri(project.url) },
+                        onClick = { handler.openUri(url) },
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         ),
@@ -82,7 +60,7 @@ internal class CreditsStep : OnboardingStep {
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = stringResource(project.nameId),
+                                text = stringResource(name),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
@@ -93,7 +71,7 @@ internal class CreditsStep : OnboardingStep {
                         }
                     }
                     Text(
-                        text = stringResource(project.subtitleId),
+                        text = stringResource(subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
