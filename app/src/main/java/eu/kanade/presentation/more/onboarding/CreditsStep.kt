@@ -60,7 +60,7 @@ internal class CreditsStep : OnboardingStep {
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Text(
-                                text = stringResource(name),
+                                text = name,
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
@@ -71,7 +71,7 @@ internal class CreditsStep : OnboardingStep {
                         }
                     }
                     Text(
-                        text = stringResource(subtitle),
+                        text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
