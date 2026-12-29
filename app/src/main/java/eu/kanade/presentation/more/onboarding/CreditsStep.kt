@@ -1,10 +1,12 @@
 package eu.kanade.presentation.more.onboarding
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,30 +20,30 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
 
 private data class CreditProject(
-    val nameRes: Int,
-    val subtitleRes: Int,
+    val nameId: Int,
+    val subtitleId: Int,
     val url: String,
 )
 
 private val PROJECTS = listOf(
     CreditProject(
-        nameRes = MR.strings.onboarding_credits_animetail,
-        subtitleRes = MR.strings.onboarding_credits_animetail_sub,
+        nameId = MR.strings.onboarding_credits_animetail,
+        subtitleId = MR.strings.onboarding_credits_animetail_sub,
         url = "https://github.com/Animetailapp/Animetail",
     ),
     CreditProject(
-        nameRes = MR.strings.onboarding_credits_mihon,
-        subtitleRes = MR.strings.onboarding_credits_mihon_sub,
+        nameId = MR.strings.onboarding_credits_mihon,
+        subtitleId = MR.strings.onboarding_credits_mihon_sub,
         url = "https://github.com/mihonapp/mihon",
     ),
     CreditProject(
-        nameRes = MR.strings.onboarding_credits_aniyomi,
-        subtitleRes = MR.strings.onboarding_credits_aniyomi_sub,
+        nameId = MR.strings.onboarding_credits_aniyomi,
+        subtitleId = MR.strings.onboarding_credits_aniyomi_sub,
         url = "https://github.com/aniyomiorg/aniyomi",
     ),
     CreditProject(
-        nameRes = MR.strings.onboarding_credits_tachiyomi,
-        subtitleRes = MR.strings.onboarding_credits_tachiyomi_sub,
+        nameId = MR.strings.onboarding_credits_tachiyomi,
+        subtitleId = MR.strings.onboarding_credits_tachiyomi_sub,
         url = "https://github.com/tachiyomiorg/tachiyomi",
     ),
 )
@@ -71,15 +73,18 @@ internal class CreditsStep : OnboardingStep {
                     Button(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = { handler.openUri(project.url) },
-                        colors = Button.defaultButtonColors(
+                        colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         ),
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Text(text = stringResource(project.nameRes))
+                            Text(
+                                text = stringResource(project.nameId),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
                             Text(
                                 text = stringResource(MR.strings.onboarding_credits_open),
                                 style = MaterialTheme.typography.labelSmall,
@@ -88,7 +93,7 @@ internal class CreditsStep : OnboardingStep {
                         }
                     }
                     Text(
-                        text = stringResource(project.subtitleRes),
+                        text = stringResource(project.subtitleId),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
