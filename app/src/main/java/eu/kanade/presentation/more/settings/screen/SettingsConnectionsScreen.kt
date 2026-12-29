@@ -1,4 +1,3 @@
-// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 // AM (CONNECTIONS) -->
 package eu.kanade.presentation.more.settings.screen
 
@@ -43,8 +42,12 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.data.connections.ConnectionsService
+import eu.kanade.tachiyomi.util.system.openDiscordLoginActivity
 import eu.kanade.tachiyomi.util.system.toast
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.Serializable
+import mihon.app.di.appGraph
+import mihon.core.navigation.LocalNavigator
 import tachiyomi.core.common.util.lang.launchIO
 import tachiyomi.core.common.util.lang.withUIContext
 import tachiyomi.i18n.MR
@@ -61,6 +64,8 @@ data object SettingsConnectionsScreen : SearchableSettings {
     @Composable
     override fun getPreferences(): List<Preference> {
         val context = LocalContext.current
+        val navigator = LocalNavigator.current
+        val connectionsManager = remember { context.appGraph.connectionsManager }
 
         var dialog by remember { mutableStateOf<Any?>(null) }
         dialog?.run {
@@ -75,7 +80,27 @@ data object SettingsConnectionsScreen : SearchableSettings {
             }
         }
 
-        return emptyList()
+        return listOf(
+            Preference.PreferenceGroup(
+                title = stringResource(R.string.special_services),
+                preferenceItems = persistentListOf(
+                    Preference.PreferenceItem.ConnectionsPreference(
+                        title = stringResource(connectionsManager.discord.nameRes()),
+                        service = connectionsManager.discord,
+                        login = {
+                            context.openDiscordLoginActivity()
+                        },
+                        openSettings = { navigator.push(SettingsDiscordScreen) },
+                    ),
+                    Preference.PreferenceItem.InfoPreference(
+                        stringResource(R.string.connections_discord_info),
+                    ),
+                    Preference.PreferenceItem.InfoPreference(
+                        stringResource(R.string.connections_info),
+                    ),
+                ),
+            ),
+        )
     }
 
     @Composable
@@ -211,6 +236,7 @@ internal fun ConnectionsLogoutDialog(
     onDismissRequest: () -> Unit,
 ) {
     val context = LocalContext.current
+    val navigator = LocalNavigator.current
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
@@ -234,7 +260,6 @@ internal fun ConnectionsLogoutDialog(
                         service.logout()
                         onDismissRequest()
                         context.toast(MR.strings.logout_success)
-                        navigator.pop()
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
