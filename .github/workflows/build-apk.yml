@@ -26,10 +26,21 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           "$SDKMANAGER" "platforms;android-37.2" "build-tools;36.0.0" >/dev/null || true
 
-      - name: Build debug APK
+      - name: Tune Gradle for CI
         run: |
           rm -f local.properties
-          sed -i '/aapt2FromMavenOverride/d' gradle.properties
+          sed -i \
+            -e '/aapt2FromMavenOverride/d' \
+            -e '/kotlin.compiler.execution.strategy/d' \
+            -e 's/^kotlin.daemon.jvmargs=.*/kotlin.daemon.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g/' \
+            -e 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' \
+            -e 's/^org.gradle.workers.max=.*/org.gradle.workers.max=4/' \
+            -e 's/^org.gradle.parallel=.*/org.gradle.parallel=true/' \
+            gradle.properties
+          cat gradle.properties
+
+      - name: Build debug APK
+        run: |
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace assembleDebug
 
