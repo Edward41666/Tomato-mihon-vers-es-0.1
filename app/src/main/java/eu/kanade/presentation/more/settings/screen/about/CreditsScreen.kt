@@ -180,6 +180,12 @@ fun CreditsScreen() {
         ),
     )
 
+    val sectionUpstream = stringResource(MR.strings.credits_section_upstream)
+    val sectionPlayer = stringResource(MR.strings.credits_section_player)
+    val sectionCode = stringResource(MR.strings.credits_section_code)
+    val sectionNative = stringResource(MR.strings.credits_section_native)
+    val sectionDocs = stringResource(MR.strings.credits_section_docs)
+
     Scaffold(
         topBar = { scrollBehavior ->
             AppBar(
@@ -199,22 +205,22 @@ fun CreditsScreen() {
                 )
             }
             creditSection(
-                title = stringResource(MR.strings.credits_section_upstream),
+                title = sectionUpstream,
                 entries = upstream,
                 onOpen = open,
             )
             creditSection(
-                title = stringResource(MR.strings.credits_section_player),
+                title = sectionPlayer,
                 entries = player,
                 onOpen = open,
             )
             creditSection(
-                title = stringResource(MR.strings.credits_section_code),
+                title = sectionCode,
                 entries = adapted,
                 onOpen = open,
             )
             creditSection(
-                title = stringResource(MR.strings.credits_section_native),
+                title = sectionNative,
                 entries = native,
                 onOpen = open,
             )
@@ -226,7 +232,7 @@ fun CreditsScreen() {
                 )
             }
             creditSection(
-                title = stringResource(MR.strings.credits_section_docs),
+                title = sectionDocs,
                 entries = documents,
                 onOpen = open,
             )

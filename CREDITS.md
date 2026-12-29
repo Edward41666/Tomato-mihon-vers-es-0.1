@@ -32,6 +32,13 @@ Copyright © 2024 Aniyomi Open Source Project
 Copyright © 2024 The Animetail Open Source Project
 ```
 
+GitHub contributor pages for the upstream projects:
+
+- Animetail contributors: <https://github.com/Animetailapp/Animetail/graphs/contributors>
+- Mihon contributors: <https://github.com/mihonapp/mihon/graphs/contributors>
+- Aniyomi contributors: <https://github.com/aniyomiorg/aniyomi/graphs/contributors>
+- Tachiyomi contributors: <https://github.com/tachiyomiorg/tachiyomi/graphs/contributors> (repository currently unreachable)
+
 Additional copyright notices found in source files:
 
 | Notice | Where |

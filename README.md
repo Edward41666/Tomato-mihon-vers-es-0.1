@@ -29,6 +29,13 @@ Os créditos completos ficam em [CREDITS.md](./CREDITS.md), a lista de bibliotec
 textos integrais das licenças em [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md), e as
 atribuições do projeto em [NOTICE](./NOTICE).
 
+Créditos originais preservados do upstream: [contribuidores do Animetail](https://github.com/Animetailapp/Animetail/graphs/contributors),
+[do Mihon](https://github.com/mihonapp/mihon/graphs/contributors),
+[do Aniyomi](https://github.com/aniyomiorg/aniyomi/graphs/contributors), além dos links originais
+[aniyomi.org](https://aniyomi.org), [akiled.org](https://akiled.org),
+[aniyomi-website](https://github.com/aniyomiorg/aniyomi-website) e
+[aniyomi-mpv-lib](https://github.com/aniyomiorg/aniyomi-mpv-lib).
+
 ### Licença
 
 Distribuído sob a licença Apache-2.0 — veja [LICENSE](./LICENSE). Os avisos de copyright dos
