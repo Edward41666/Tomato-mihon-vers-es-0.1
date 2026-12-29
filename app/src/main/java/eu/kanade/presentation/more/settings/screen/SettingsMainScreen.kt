@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import androidx.navigation3.runtime.NavKey
@@ -86,7 +87,8 @@ data object SettingsMainScreen : NavKey {
         val twoPane = isTabletUi()
         val containerColor = if (twoPane) getPalerSurface() else MaterialTheme.colorScheme.surface
         val topBarState = rememberTopAppBarState()
-        val advancedMode = appGraph.basePreferences.advancedMode
+        val context = LocalContext.current
+        val advancedMode = context.appGraph.basePreferences.advancedMode
 
         Scaffold(
             topBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(topBarState),
@@ -290,7 +292,7 @@ data object SettingsMainScreen : NavKey {
         Item(
             titleRes = MR.strings.pref_advanced_mode,
             subtitleRes = MR.strings.pref_advanced_mode_summary,
-            icon = MaterialSymbols.Rounded.ToggleOn,
+            icon = MaterialSymbols.Rounded.Settings,
             screen = AboutRoute,
             advanced = false,
             isToggle = true,
