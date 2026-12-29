@@ -47,6 +47,7 @@ import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.ChromeReaderMode
 import mihon.icons.materialsymbols.rounded.Code
 import mihon.icons.materialsymbols.rounded.CollectionsBookmark
+import mihon.icons.materialsymbols.rounded.Edit
 import mihon.icons.materialsymbols.rounded.Download
 import mihon.icons.materialsymbols.rounded.Explore
 import mihon.icons.materialsymbols.rounded.Info
@@ -292,7 +293,7 @@ data object SettingsMainScreen : NavKey {
         Item(
             titleRes = MR.strings.pref_advanced_mode,
             subtitleRes = MR.strings.pref_advanced_mode_summary,
-            icon = MaterialSymbols.Rounded.Settings,
+            icon = MaterialSymbols.Rounded.Edit,
             screen = AboutRoute,
             advanced = false,
             isToggle = true,
