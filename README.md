@@ -12,10 +12,10 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 
 | Arquivo | ABI | Tamanho | Link |
 |---------|-----|---------|------|
-| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.3](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.3/app-arm64-v8a-debug.apk) |
-| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.3](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.3/app-universal-debug.apk) |
+| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.3](https://github.com/Edward41666/umi/releases/download/v0.1.3/app-arm64-v8a-debug.apk) |
+| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.3](https://github.com/Edward41666/umi/releases/download/v0.1.3/app-universal-debug.apk) |
 
-Todas as releases: https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases
+Todas as releases: https://github.com/Edward41666/umi/releases
 
 O APK é assinado com chave de debug (é uma build de desenvolvimento). Para instalar, permita
 "instalar de fontes desconhecidas" no Android.
