@@ -20,6 +20,29 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 - Tela **Configurações → Sobre → Créditos e Licenças** com os projetos originais, autores,
   licenças e links
 
+## Extensões de conteúdo
+
+O Umi não hospeda conteúdo. Para ler mangá, assistir anime ou ler manhwa, adicione extensões de fontes:
+
+- Repositório de extensões: https://github.com/Edward41666/umi-extensoes
+- URL para adicionar no app:
+  ```
+  https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/sources/extension-sources.json
+  ```
+
+Extensões disponíveis:
+- **Mangá PT** — mangá em português
+- **Anime PT** — anime em português
+- **Manhwa PT** — manhwa (quadrinhos coreanos) em português
+
+Como instalar:
+1. Abra o Umi no celular
+2. Vá em **Configurações → Fontes**
+3. Toque em `+` para adicionar nova fonte
+4. Toque em **Adicionar repositório de fontes**
+5. Insira a URL acima
+6. Ative o repositório e baixe as extensões
+
 ## Créditos e licenças
 
 O **Umi é um projeto independente e não oficial**: não tem afiliação, patrocínio nem endosso do
