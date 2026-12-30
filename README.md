@@ -98,6 +98,8 @@ Extensões disponíveis na loja **Umi Extensões**:
 
 Para ver os botões de instalar: **Navegar → Extensões** (mangá) e **Navegar → Extensões de anime**.
 
+**Comunidade:** [Discord do Umi](https://discord.gg/3dwwKuq4Dv)
+
 > Extensões de mangá/manhwa vêm do projeto aberto
 > [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source); as de anime, do
 > [aniyomiorg/aniyomi-extensions](https://github.com/aniyomiorg/aniyomi-extensions) (Apache-2.0).
