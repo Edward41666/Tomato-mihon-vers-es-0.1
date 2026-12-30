@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools" >
 
@@ -336,29 +337,6 @@
             </intent-filter>
         </activity>
 
-        <activity android:label="Discord Login"
-            android:name=".ui.setting.connections.DiscordLoginActivity"
-            android:configChanges="keyboardHidden|orientation|screenSize"
-            android:exported="false" />
-
-        <activity
-            android:name="com.discord.socialsdk.AuthenticationActivity"
-            android:exported="true"
-            android:launchMode="singleTask">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="discord-1173423931865170070" />
-            </intent-filter>
-        </activity>
-
-        <service
-            android:name=".data.connections.discord.DiscordRPCService"
-            android:enabled="true"
-            android:exported="false"
-            android:foregroundServiceType="dataSync" />
-
         <receiver
             android:name=".data.notification.NotificationReceiver"
             android:exported="false" />
@@ -385,10 +363,6 @@
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"
             tools:node="merge" />
-
-        <service
-            android:name=".data.torrent.service.TorrentServerService"
-            android:foregroundServiceType="dataSync" />
 
         <service
             android:name=".util.LocalHttpServerService"

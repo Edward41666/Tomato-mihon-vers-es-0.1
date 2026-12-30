@@ -266,6 +266,10 @@
     <string name="pref_backup_summary">Manual &amp; automatic backups, storage space</string>
     <string name="pref_security_summary">App lock, secure screen</string>
     <string name="pref_advanced_summary">Dump crash logs, battery optimizations</string>
+    <string name="pref_advanced_mode">Modo avançado</string>
+    <string name="pref_advanced_mode_summary">Mostra configurações técnicas e de desenvolvedor</string>
+    <string name="pref_simple_mode">Modo simples</string>
+    <string name="pref_simple_mode_summary">Esconde configurações técnicas para uso do dia a dia</string>
 
       <!-- General section -->
     <string name="pref_category_theme">Theme</string>

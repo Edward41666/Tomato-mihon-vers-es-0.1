@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.tachiyomi.ui.player.settings
 
 import dev.zacsweers.metro.AppScope

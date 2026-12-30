@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package eu.kanade.tachiyomi.ui.entries.anime
 
 import android.app.Application
@@ -355,7 +356,6 @@ class AnimeViewModel(
             if (animeSource.isSourceForTorrents(extensionManager)) {
                 TorrentServerService.start(context)
                 TorrentServerService.wait(context, 10)
-                torrentServerUtils.setTrackersList()
             }
             // <-- (Torrent)
 
@@ -886,7 +886,6 @@ class AnimeViewModel(
         if (isTorrentEnabled() && source.isSourceForTorrents(extensionManager)) {
             TorrentServerService.start(context)
             TorrentServerService.wait(context, 10)
-            torrentServerUtils.setTrackersList()
         }
     }
 

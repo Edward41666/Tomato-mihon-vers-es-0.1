@@ -1,3 +1,4 @@
+// Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 package mihon.core.navigation
 
 import androidx.navigation3.runtime.NavKey

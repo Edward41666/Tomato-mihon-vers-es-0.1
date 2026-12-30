@@ -50,4 +50,9 @@ class BasePreferences(
         Preference.appStateKey("donation_campaign_shown"),
         false,
     )
+
+    val advancedMode: Preference<Boolean> = preferenceStore.getBoolean(
+        Preference.appStateKey("advanced_mode"),
+        false,
+    )
 }

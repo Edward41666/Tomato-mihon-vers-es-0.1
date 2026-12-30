@@ -1,3 +1,4 @@
+# Modificado para o Umi (Edward41666), 2026. Baseado no Animetail (Apache-2.0).
 -dontobfuscate
 
 # Injekt reads the injected type from the generic superclass of its type tokens
@@ -116,12 +117,7 @@
 # Apache Commons Compress
 -keep class * extends org.apache.commons.compress.archivers.zip.ZipExtraField { <init>(); }
 
-# Discord RPC Manager JNI Calls
--keep class eu.kanade.tachiyomi.data.connections.discord.DiscordRpcManager { *; }
--keep class com.discord.socialsdk.** { *; }
 
-# TorrServer JNI Calls
--keep class xyz.secozzi.torrserver.** { *; }
 
 # KotlinX Datetime
 -keep,allowoptimization class kotlinx.datetime.** { public protected *; }

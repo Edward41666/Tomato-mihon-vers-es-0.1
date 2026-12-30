@@ -95,24 +95,6 @@ fun CreditsScreen() {
 
     val adapted = listOf(
         CreditEntry(
-            name = "Saikou",
-            meta = "saikou-app · GPL-3.0",
-            usage = stringResource(MR.strings.credits_saikou_use),
-            url = "https://github.com/saikou-app/saikou",
-        ),
-        CreditEntry(
-            name = "Animiru",
-            meta = "Quickdev · used with permission",
-            usage = stringResource(MR.strings.credits_animiru_use),
-            url = "https://github.com/Animiru/Animiru",
-        ),
-        CreditEntry(
-            name = "KizzyRPC",
-            meta = "dead8309 · Apache-2.0",
-            usage = stringResource(MR.strings.credits_kizzyrpc_use),
-            url = "https://github.com/dead8309/KizzyRPC",
-        ),
-        CreditEntry(
             name = "komf",
             meta = "Snd-R · MIT",
             usage = stringResource(MR.strings.credits_komf_use),
@@ -138,20 +120,7 @@ fun CreditsScreen() {
         ),
     )
 
-    val native = listOf(
-        CreditEntry(
-            name = "Discord Social SDK",
-            meta = "Discord Inc. · proprietary",
-            usage = stringResource(MR.strings.credits_discord_sdk_use),
-            url = "https://discord.com/developers/docs/social-sdk",
-        ),
-        CreditEntry(
-            name = "TorrServer",
-            meta = "YouROK; Secozzi; Diegopyl1209 · GPL-3.0",
-            usage = stringResource(MR.strings.credits_torrserver_use),
-            url = "https://github.com/YouROK/TorrServer",
-        ),
-    )
+    val native = emptyList<CreditEntry>()
 
     val documents = listOf(
         CreditEntry(
