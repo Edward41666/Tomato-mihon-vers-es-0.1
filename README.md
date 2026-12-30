@@ -24,7 +24,7 @@ O APK é assinado com chave de debug (é uma build de desenvolvimento). Para ins
 
 ## Novidades da 0.1.3
 
-- **Link do Discord corrigido** no app: agora aponta para o convite do Umi (`https://discord.gg/3dwwKuq4Dv`), em Configurações → Sobre → Discord e no atalho da tela principal.
+- **Link do Discord corrigido** no app: agora aponta para o convite do Umi (`https://discord.gg/sxQujgCyrq`), em Configurações → Sobre → Discord e no atalho da tela principal.
 - Versão 0.1.3 (`versionCode 149`).
 
 ## Novidades da 0.1.2
@@ -103,7 +103,7 @@ Extensões disponíveis na loja **Umi Extensões**:
 
 Para ver os botões de instalar: **Navegar → Extensões** (mangá) e **Navegar → Extensões de anime**.
 
-**Comunidade:** [Discord do Umi](https://discord.gg/3dwwKuq4Dv)
+**Comunidade:** [Discord do Umi](https://discord.gg/sxQujgCyrq)
 
 > Extensões de mangá/manhwa vêm do projeto aberto
 > [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source); as de anime, do
