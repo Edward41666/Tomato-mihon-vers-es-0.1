@@ -5,7 +5,7 @@ sponsored by Animetail, Aniyomi, Mihon, Tachiyomi, their contributors, or any co
 Umi is a community fork of Animetail, distributed under the Apache License 2.0
 (see [LICENSE](./LICENSE)).
 
-- Umi repository: <https://github.com/Edward41666/Tomato-mihon-vers-es-0.1>
+- Umi repository: <https://github.com/Edward41666/umi>
 - Fork base: Animetail commit `004ea9f01e5d90d5547f53f423325bf068d3ca6c`
   (<https://github.com/Animetailapp/Animetail>)
 - Audit date: 2026-12-29
