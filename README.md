@@ -4,7 +4,7 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 [Animetail](https://github.com/Animetailapp/Animetail), que por sua vez é baseado no
 [Mihon](https://github.com/mihonapp/mihon) / Tachiyomi e no [Aniyomi](https://github.com/aniyomiorg/aniyomi).
 
-**Versão atual:** `0.1.2` · `applicationId`: `app.umi.reader` · Android 8+ (arm64-v8a e universal)
+**Versão atual:** `0.1.3` · `applicationId`: `app.umi.reader` · Android 8+ (arm64-v8a e universal)
 
 ---
 
@@ -12,8 +12,8 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 
 | Arquivo | ABI | Tamanho | Link |
 |---------|-----|---------|------|
-| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.2](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.2/app-arm64-v8a-debug.apk) |
-| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.2](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.2/app-universal-debug.apk) |
+| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.2](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.3/app-arm64-v8a-debug.apk) |
+| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.2](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.3/app-universal-debug.apk) |
 
 Todas as releases: https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases
 
