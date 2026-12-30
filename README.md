@@ -4,10 +4,35 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 [Animetail](https://github.com/Animetailapp/Animetail), que por sua vez é baseado no
 [Mihon](https://github.com/mihonapp/mihon) / Tachiyomi e no [Aniyomi](https://github.com/aniyomiorg/aniyomi).
 
-- `applicationId`: `app.umi.reader`
-- Versão: `0.1.0`
-- APK de desenvolvimento: gerado pelo GitHub Actions (workflow **Build Umi APK**) e publicado em
-  Artifacts e Releases.
+**Versão atual:** `0.1.2` · `applicationId`: `app.umi.reader` · Android 8+ (arm64-v8a e universal)
+
+---
+
+## Download
+
+| Arquivo | ABI | Tamanho | Link |
+|---------|-----|---------|------|
+| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.2](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.2/app-arm64-v8a-debug.apk) |
+| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.2](https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases/download/v0.1.2/app-universal-debug.apk) |
+
+Todas as releases: https://github.com/Edward41666/Tomato-mihon-vers-es-0.1/releases
+
+O APK é assinado com chave de debug (é uma build de desenvolvimento). Para instalar, permita
+"instalar de fontes desconhecidas" no Android.
+
+---
+
+## Novidades da 0.1.2
+
+- **Discord e TorrServer removidos** do app (sem `libdiscord_partner_sdk.so`, sem
+  `libanimetail_discord.so`, sem `libtorrserver`).
+- **Modo avançado opcional** (`Configurações → Avançado → Modo avançado`): por padrão o app mostra
+  só o essencial; telas técnicas (Monitoramento, Conexões, Armazenamento, Segurança, Avançado,
+  Fontes) ficam ocultas até ligar o modo avançado.
+- Créditos e tela de licenças atualizados; passo de créditos no onboarding.
+- Build feita pelo GitHub Actions (workflow **Build Umi APK**).
+
+---
 
 ## Recursos
 
@@ -17,31 +42,90 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 - Heatmap local de reprodução (100 bandas) na barra de progresso, gravado no banco do próprio
   aparelho — sem servidor
 - Home com continuar assistindo, lançamentos e favoritos
+- Download de capítulos/episódios para ler/assistir offline
+- Rastreamento em AniList e TMDB
 - Tela **Configurações → Sobre → Créditos e Licenças** com os projetos originais, autores,
   licenças e links
 
+---
+
 ## Extensões de conteúdo
 
-O Umi não hospeda conteúdo. Para ler mangá, assistir anime ou ler manhwa, adicione extensões de fontes:
+O Umi **não vem com nenhuma fonte** e **não hospeda conteúdo**. Para ler mangá/manhwa e assistir
+anime, adicione a loja de extensões:
 
-- Repositório de extensões: https://github.com/Edward41666/umi-extensoes
-- URL para adicionar no app:
+- Repositório: https://github.com/Edward41666/umi-extensoes
+- **URL do índice (protobuf `.pb`):**
   ```
-  https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/sources/extension-sources.json
+  https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
   ```
 
-Extensões disponíveis:
-- **Mangá PT** — mangá em português
-- **Anime PT** — anime em português
-- **Manhwa PT** — manhwa (quadrinhos coreanos) em português
+Extensões disponíveis na loja **Umi Extensões**:
 
-Como instalar:
-1. Abra o Umi no celular
-2. Vá em **Configurações → Fontes**
-3. Toque em `+` para adicionar nova fonte
-4. Toque em **Adicionar repositório de fontes**
-5. Insira a URL acima
-6. Ative o repositório e baixe as extensões
+| Tipo | Extensão | Fonte | Aviso |
+|------|----------|-------|-------|
+| Mangá | Tao Sect | taosect.com | Misto |
+| Mangá | Manga Stop | mangastop.net | Misto |
+| Mangá | OneReader | onereader.net | Misto |
+| Manhwa | ToonBr | beta.toonbr.com | Seguro |
+| Manhwa | Tia Manhwa | tiamanhwa.com | +18 |
+| Anime | Anime Fire | animefire.plus | Seguro |
+| Anime | Better Anime | betteranime.net | Seguro |
+| Anime | Animes Digital | animesdigital.org | Seguro |
+| Anime | Anitube | www.anitube.vip | Seguro |
+
+### Como instalar as extensões
+
+1. Abra o Umi e vá em **Configurações → Navegar**.
+2. Na seção **Fontes**, toque em **Repositório de extensões de mangás** (mangá/manhwa) ou
+   **Repositório de extensões de anime**.
+3. Toque em **+** (Adicionar loja de extensões) e cole:
+   ```
+   https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
+   ```
+4. A loja **Umi Extensões** aparece listada. Instale as extensões desejadas.
+5. Se o Umi pedir confiança na assinatura, aceite: os APKs são assinados pela chave
+   `Umi Extensions` e conferem com o `signingKey` do índice.
+
+Para ver os botões de instalar: **Navegar → Extensões** (mangá) e **Navegar → Extensões de anime**.
+
+> Extensões de mangá/manhwa vêm do projeto aberto
+> [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source); as de anime, do
+> [aniyomiorg/aniyomi-extensions](https://github.com/aniyomiorg/aniyomi-extensions) (Apache-2.0).
+> As fontes podem parar se o site mudar — a loja é recompilada pelo workflow
+> **Build Umi extensions** em `umi-extensoes`.
+
+---
+
+## Como compilar
+
+### Pelo GitHub Actions
+
+- Workflow **Build Umi APK** (`.github/workflows/build-apk.yml`): gera o APK debug (arm64-v8a e
+  universal) no push para `main`/tags `v*` ou por `workflow_dispatch`, e anexa à release quando a
+  tag é `v*`.
+- Workflow **Unit tests** (`.github/workflows/unit-tests.yml`): testes unitários.
+
+### Localmente
+
+Requisitos: JDK 21, Android SDK com `platforms;android-37.2` e `build-tools;36.0.0`.
+
+```bash
+./gradlew --no-daemon assembleDebug
+# saída: app/build/outputs/apk/debug/
+```
+
+---
+
+## Estrutura do projeto
+
+- `app/` — módulo Android principal (UI Compose, player, leitor, biblioteca)
+- `domain/`, `data/` — regras de negócio e repositórios
+- `source-api/` — API de fontes (extensões de mangá e anime)
+- `i18n/`, `i18n-aniyomi/`, `i18n-tail/` — traduções (pt-BR incluído)
+- `.github/workflows/` — CI de build e testes
+
+---
 
 ## Créditos e licenças
 
