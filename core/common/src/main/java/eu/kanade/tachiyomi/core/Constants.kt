@@ -6,7 +6,7 @@ object Constants {
     const val URL_DONATE = "https://www.patreon.com/abydev/membership"
     const val URL_DONATE_PATREON = "https://patreon.com/abydev/membership"
     const val URL_DONATE_OPENCOLLECTIVE = "https://opencollective.com/animetail/contribute"
-    const val URL_DISCORD = "https://discord.gg/wPRFW6ccDE"
+    const val URL_DISCORD = "https://discord.gg/3dwwKuq4Dv"
 
     const val MANGA_EXTRA = "manga"
 
