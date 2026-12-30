@@ -18,7 +18,7 @@ import tachiyomi.presentation.core.components.ScrollbarLazyColumn
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
-private const val UMI_REPO = "https://github.com/Edward41666/Tomato-mihon-vers-es-0.1"
+private const val UMI_REPO = "https://github.com/Edward41666/umi"
 
 private data class CreditEntry(
     val name: String,
