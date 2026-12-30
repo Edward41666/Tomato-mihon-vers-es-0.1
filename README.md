@@ -55,10 +55,16 @@ O Umi **não vem com nenhuma fonte** e **não hospeda conteúdo**. Para ler mang
 anime, adicione a loja de extensões:
 
 - Repositório: https://github.com/Edward41666/umi-extensoes
-- **URL do índice (protobuf `.pb`):**
+- **URL da loja de mangá/manhwa:**
   ```
   https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
   ```
+- **URL da loja de anime:**
+  ```
+  https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index-anime.pb
+  ```
+
+Cada seção do Umi usa um formato protobuf diferente (mangá e anime), por isso são dois arquivos.
 
 Extensões disponíveis na loja **Umi Extensões**:
 
@@ -77,13 +83,16 @@ Extensões disponíveis na loja **Umi Extensões**:
 ### Como instalar as extensões
 
 1. Abra o Umi e vá em **Configurações → Navegar**.
-2. Na seção **Fontes**, toque em **Repositório de extensões de mangás** (mangá/manhwa) ou
-   **Repositório de extensões de anime**.
-3. Toque em **+** (Adicionar loja de extensões) e cole:
-   ```
-   https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
-   ```
-4. A loja **Umi Extensões** aparece listada. Instale as extensões desejadas.
+2. Na seção **Fontes**:
+   - **Repositório de extensões de mangás** → **+** → cole:
+     ```
+     https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
+     ```
+   - **Repositório de extensões de anime** → **+** → cole:
+     ```
+     https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index-anime.pb
+     ```
+3. A loja **Umi Extensões** aparece listada. Instale as extensões desejadas.
 5. Se o Umi pedir confiança na assinatura, aceite: os APKs são assinados pela chave
    `Umi Extensions` e conferem com o `signingKey` do índice.
 
