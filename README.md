@@ -4,7 +4,7 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 [Animetail](https://github.com/Animetailapp/Animetail), que por sua vez é baseado no
 [Mihon](https://github.com/mihonapp/mihon) / Tachiyomi e no [Aniyomi](https://github.com/aniyomiorg/aniyomi).
 
-**Versão atual:** `0.1.3` · `applicationId`: `app.umi.reader` · Android 8+ (arm64-v8a e universal)
+**Versão atual:** `0.1.4` · `applicationId`: `app.umi.reader` · Android 8+ (arm64-v8a e universal)
 
 ---
 
@@ -12,8 +12,8 @@ Leitor de mangá e player de anime no mesmo app Android — fork open-source do
 
 | Arquivo | ABI | Tamanho | Link |
 |---------|-----|---------|------|
-| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.3](https://github.com/Edward41666/umi/releases/download/v0.1.3/app-arm64-v8a-debug.apk) |
-| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.3](https://github.com/Edward41666/umi/releases/download/v0.1.3/app-universal-debug.apk) |
+| `app-arm64-v8a-debug.apk` | arm64-v8a (recomendado) | ~116 MB | [release v0.1.4](https://github.com/Edward41666/umi/releases/download/v0.1.4/app-arm64-v8a-debug.apk) |
+| `app-universal-debug.apk` | todas | ~274 MB | [release v0.1.4](https://github.com/Edward41666/umi/releases/download/v0.1.4/app-universal-debug.apk) |
 
 Todas as releases: https://github.com/Edward41666/umi/releases
 
@@ -22,9 +22,14 @@ O APK é assinado com chave de debug (é uma build de desenvolvimento). Para ins
 
 ---
 
+## Novidades da 0.1.4
+
+- **Link do Discord no app atualizado**: agora aponta para o convite oficial do servidor (`https://discord.gg/Qc8yAqb5S`), em Configurações → Sobre → Discord e no atalho da tela principal.
+- Versão 0.1.4 (`versionCode 150`).
+
 ## Novidades da 0.1.3
 
-- **Link do Discord corrigido** no app: agora aponta para o convite do Umi (`https://discord.gg/sxQujgCyrq`), em Configurações → Sobre → Discord e no atalho da tela principal.
+- Nome do projeto, repositório e créditos atualizados para Umi.
 - Versão 0.1.3 (`versionCode 149`).
 
 ## Novidades da 0.1.2
@@ -103,7 +108,7 @@ Extensões disponíveis na loja **Umi Extensões**:
 
 Para ver os botões de instalar: **Navegar → Extensões** (mangá) e **Navegar → Extensões de anime**.
 
-**Comunidade:** [Discord do Umi](https://discord.gg/sxQujgCyrq)
+**Comunidade:** [Discord do Umi](https://discord.gg/Qc8yAqb5S)
 
 > Extensões de mangá/manhwa vêm do projeto aberto
 > [keiyoushi/extensions-source](https://github.com/keiyoushi/extensions-source); as de anime, do

@@ -29,8 +29,8 @@ android {
     defaultConfig {
         applicationId = "app.umi.reader"
 
-        versionCode = 149
-        versionName = "0.1.3"
+        versionCode = 150
+        versionName = "0.1.4"
 
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.enableUpdater}")
 
